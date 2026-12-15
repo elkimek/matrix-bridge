@@ -206,7 +206,7 @@ The bridge runs on the coding agent side. The gateway bot connects directly. Bot
 
 ## Configuration
 
-Config lives at `~/.matrix-bridge/config.json` (created by `matrix-bridge setup`):
+Config lives at `~/.matrix-bridge/config.json` by default (created by `matrix-bridge setup`), or in `$MATRIX_BRIDGE_DIR/config.json` when the `MATRIX_BRIDGE_DIR` environment variable is set:
 
 ```json
 {

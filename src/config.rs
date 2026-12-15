@@ -62,6 +62,11 @@ fn default_trust_mode() -> TrustMode {
 }
 
 fn default_dir_result() -> Result<PathBuf> {
+    if let Ok(dir) = std::env::var("MATRIX_BRIDGE_DIR") {
+        if !dir.trim().is_empty() {
+            return Ok(PathBuf::from(dir));
+        }
+    }
     dirs::home_dir()
         .map(|d| d.join(".matrix-bridge"))
         .ok_or_else(|| BridgeError::Config("could not determine home directory".to_string()))

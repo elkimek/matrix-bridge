@@ -202,7 +202,7 @@ impl MatrixBridgeClient {
             let plain = format!("{} {}", display, body);
             RoomMessageEventContent::text_html(plain, html)
         } else {
-            RoomMessageEventContent::text_plain(body)
+            RoomMessageEventContent::text_markdown(body)
         };
 
         let response = room
